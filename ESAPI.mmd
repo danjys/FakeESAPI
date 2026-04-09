@@ -1,0 +1,17 @@
+flowchart TD
+    Patient["Patient<br>var patient = ctx.Patient;"] --> Courses["Courses<br>var course = patient.Courses.FirstOrDefault();"]
+    Courses --> PlanSetup["PlanSetup<br>var plan = course.PlanSetups.FirstOrDefault();"]
+    
+    PlanSetup --> Structures["Structures<br>var ss = plan.StructureSet;<br>var roi = ss.Structures;<br>var roiVol = roi.Volume;"]
+    PlanSetup --> Dose["Dose<br>var dose = plan.Dose;<br>var dvh = plan.GetDVHCumulativeData(roi, DoseValuePresentation.Absolute, VolumePresentation.Relative, 0.1);"]
+    PlanSetup --> Beams["Beams<br>foreach(var beam in plan.Beams)<br>Console.WriteLine(beam.Meterset.Value);"]
+    PlanSetup --> Images["Images (CT/MR/CBCT)<br>var img = plan.StructureSet.Image;"]
+    
+    Dose --> DVH["DVH<br>var dvhData = dose.GetDVHCumulativeData();"]
+    Images --> Registrations["Registrations<br>foreach(var reg in img.Registrations)<br>var tx = reg.GetTransform();"]
+
+    %% Permissions note
+    Export["Export<br>image.Write(file) // Requires Permission"]:::restricted
+    Images --> Export
+
+    classDef restricted fill:#f88,color:#000,font-weight:bold;
