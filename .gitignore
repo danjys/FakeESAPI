@@ -1,5 +1,19 @@
-echo "bin/
+# Visual Studio / .NET
+bin/
 obj/
 *.user
 *.suo
-*.DS_Store" > .gitignore
+*.vs/
+*.vscode/
+*.nupkg
+*.snk
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Optional: JetBrains Rider
+.idea/
